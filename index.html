@@ -50,7 +50,7 @@
   .boton-menu { display: none; font: inherit; font-size: 15px; color: var(--texto); background: none;
     border: 1px solid var(--linea); border-radius: 999px; padding: 0 18px; min-height: 40px; cursor: pointer; }
   .boton-menu:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     .boton-menu { display: inline-flex; align-items: center; }
     nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0;
       background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 4px clamp(16px, 4vw, 48px) 12px; }
@@ -271,7 +271,10 @@
       "En esta exploración de fotografía de moda se tomó como narrativa visual el futurismo italiano, reinterpretando conceptos como la «línea de fuerza», la simultaneidad y la velocidad tecnológica dentro de una estética editorial contemporánea. En el espacio de estudio se combinaron largas exposiciones con destellos de flash y barridos controlados para generar estelas de luz alrededor de las modelos, transformando las prendas estáticas en vectores de energía que proyectan movimiento constante, ritmo acelerado y una atmósfera visual cercana a la ciencia ficción.",
   };
 
-  const tema = (nombre, fotos = pendientes()) => ({ nombre, descripcion: DESCRIPCIONES[nombre] || "", fotos });
+  // Las descripciones de las series están guardadas arriba, pero ocultas.
+  // Para volver a mostrarlas, cambia esto a true.
+  const MOSTRAR_DESCRIPCIONES_SERIES = false;
+  const tema = (nombre, fotos = pendientes()) => ({ nombre, descripcion: MOSTRAR_DESCRIPCIONES_SERIES ? (DESCRIPCIONES[nombre] || "") : "", fotos });
 
   const SECCIONES = [
     {
@@ -482,38 +485,38 @@
         ]),
       ],
       proyecto: {
-        etiqueta: "Proyecto artístico III", titulo: "Pólvora",
-        descripcion: "El tiempo no perdona y se come todo lo que dejamos atrás. Igual que la pólvora, que explota, sucede y consume lo que había ahí, el tiempo actúa sobre esta antigua fábrica: el moho, el agua estancada y la vegetación reclaman cada rincón. Pero la ruina no quedó vacía; quienes llegaron después la ocuparon con grafitis, basura y objetos rotos, capas de tiempo sobre lo abandonado. Cada espacio guarda la huella de lo que fue y de quienes pasaron.",
-        principal: f("interiores/campo-militar-01.jpg", "2000/1333"),
+        etiqueta: "Proyecto artístico III", titulo: "Memoria",
+        descripcion: "El tiempo avanza y transforma todo a su paso, pero en esta iglesia elige quedarse a resguardar. Igual que una bóveda que recoge el susurro más leve y lo devuelve intacto, su arquitectura sostiene las memorias de una etapa distante: la huella en el piso desgastado, la luz que cae sobre el altar y la firmeza de sus muros reclaman cada instante vivido. Pero este refugio no pertenece solo al pasado; quienes llegan hoy continúan habitándolo con nuevas historias, superponiendo el presente sobre lo sagrado. Cada encuadre guarda el rastro de lo que fue y de todo lo que seguirá guardando por venir.",
+        principal: f("memoria/memoria-1.jpg", "3/2"),
         fotos: [
-          f("interiores/campo-militar-02.jpg", "2000/1333"),
-          f("interiores/campo-militar-03.jpg", "2000/1333"),
-          f("interiores/campo-militar-04.jpg", "2000/1333"),
-          f("interiores/campo-militar-05.jpg", "2000/1333"),
-          f("interiores/campo-militar-06.jpg", "2000/1333"),
-          f("interiores/campo-militar-07.jpg", "2000/1333"),
-          f("interiores/campo-militar-08.jpg", "2000/1333"),
-          f("interiores/campo-militar-09.jpg", "2000/1333"),
-          f("interiores/campo-militar-10.jpg", "2000/1333"),
-          f("interiores/campo-militar-11.jpg", "1333/2000"),
-          f("interiores/campo-militar-12.jpg", "2000/1333"),
-          f("interiores/campo-militar-13.jpg", "2000/1333"),
-          f("interiores/campo-militar-14.jpg", "2000/1333"),
-          f("interiores/campo-militar-15.jpg", "2000/1333"),
+          f("memoria/memoria-2.jpg", "3/2"),
+          f("memoria/memoria-3.jpg", "3/2"),
+          f("memoria/memoria-4.jpg", "3/2"),
+          f("memoria/memoria-5.jpg", "3/2"),
+          f("memoria/memoria-6.jpg", "3/2"),
+          f("memoria/memoria-7.jpg", "3/2"),
+          f("memoria/memoria-8.jpg", "3/2"),
+          f("memoria/memoria-9.jpg", "3/2"),
+          f("memoria/memoria-10.jpg", "3/2"),
+          f("memoria/memoria-11.jpg", "3/2"),
+          f("memoria/memoria-12.jpg", "2/3"),
+          f("memoria/memoria-13.jpg", "3/2"),
+          f("memoria/memoria-14.jpg", "3/2"),
+          f("memoria/memoria-15.jpg", "3/2"),
         ],
       },
     },
   ];
 
   const EFIMEROS = {
-    visible: false, // cámbialo a true el 30 de noviembre para que aparezca en el sitio
+    visible: true, // cámbialo a false para ocultar la sección
     titulo: "Efímeros en 35",
     resumen: "Serie documental y cortometraje", // línea que se ve con la sección cerrada
-    descripcion: "[Descripción de Efímeros en 35]",
+    descripcion: "", // si está vacía, no se muestra
+    // Mientras ninguna foto tenga src, la serie documental no se muestra (solo el cortometraje).
     fotos: [{ ratio: "3/2" }, { ratio: "3/2" }, { ratio: "2/3" }, { ratio: "3/2" }, { ratio: "1/1" }, { ratio: "2/3" }, { ratio: "3/2" }, { ratio: "4/5" }, { ratio: "3/2" }],
-    // Pega aquí el link de inserción (embed) de Vimeo o YouTube cuando lo tengas.
-    // Ejemplo: "https://player.vimeo.com/video/123456789"
-    video: "",
+    // Link de inserción (embed) del cortometraje en YouTube.
+    video: "https://www.youtube-nocookie.com/embed/9q6Z02LNoH8",
   };
 
   /* ===== A partir de aquí: código que dibuja el sitio (no necesitas tocarlo) ===== */
@@ -576,21 +579,21 @@
   document.getElementById("secciones").innerHTML = html;
 
   // Efímeros en 35
+  const hayFotosEfimeros = EFIMEROS.fotos.some(f => f.src);
   const video = EFIMEROS.video
-    ? `<div class="foto video"><iframe src="${EFIMEROS.video}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Cortometraje ${EFIMEROS.titulo}"></iframe></div>`
+    ? `<div class="foto video"><iframe src="${EFIMEROS.video}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="Cortometraje ${EFIMEROS.titulo}"></iframe></div>`
     : `<div class="foto video">Cortometraje</div>`;
   document.getElementById("efimeros").innerHTML = `
     <summary>
       <div>
         <h2>${EFIMEROS.titulo}</h2>
-        <p class="resumen">${EFIMEROS.resumen}</p>
+        <p class="resumen">${hayFotosEfimeros ? EFIMEROS.resumen : "Cortometraje"}</p>
       </div>
       <span class="indicador" aria-hidden="true"></span>
     </summary>
     <div class="contenido-desplegable">
-      <p class="descripcion">${EFIMEROS.descripcion}</p>
-      <h3>Serie documental</h3>
-      ${galeria(EFIMEROS.fotos, EFIMEROS.titulo)}
+      ${EFIMEROS.descripcion ? `<p class="descripcion">${EFIMEROS.descripcion}</p>` : ""}
+      ${hayFotosEfimeros ? `<h3>Serie documental</h3>${galeria(EFIMEROS.fotos, EFIMEROS.titulo)}` : ""}
       <h3>Cortometraje</h3>
       ${video}
       <button class="cerrar" type="button">Cerrar ${EFIMEROS.titulo}</button>
